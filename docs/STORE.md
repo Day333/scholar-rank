@@ -2,7 +2,7 @@
 
 Version: 1.2.6
 
-Publication status: Version 1.2.6 is packaged and ready to submit. Google requires publisher reauthentication before submission.
+Publication status: Version 1.2.6 was submitted for Chrome Web Store review on December 2, 2026, with automatic publication enabled. Version 1.2.5 remains the published version while review is pending.
 
 Store listing: https://chromewebstore.google.com/detail/pjeccpgooejgnnbcjickjcgoamnghile
 
