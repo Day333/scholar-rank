@@ -99,6 +99,21 @@ const CASES = [
   ['Proceedings of the 31st ACM International Conference on Multimedia, 1-10', 'CCF A', 'CORE A*'],
   ['2023 IEEE Symposium on Security and Privacy (SP), 1-19', 'CCF A', 'CORE A*'],
   ['Usenix Annual Technical Conference, 1-14', 'CCF A', 'CORE A'],
+  // Issue #2：用户截图中的前导括号、年份及被截断的会议/期刊名称。
+  ['(ACL 2024) The 62nd Annual Meeting of the Association for Computational …', 'CCF A', 'CORE A*'],
+  ['(ACL 2024) The 62nd Annual Meeting of the Association for Computational Linguistics', 'CCF A', 'CORE A*'],
+  ['(EMNLP 2023) Empirical Methods in Natural Language Processing, 7889-7901', 'CCF B', 'CORE A*'],
+  ['Empirical Methods in Natural Language Processing, 7889-7901', 'CCF B', 'CORE A*'],
+  ['(EMNLP 2024) Empirical Methods in Natural Language Processing', 'CCF B', 'CORE A*'],
+  ['(NeurIPS 2024) Conference on Neural Information Processing Systems', 'ML三大顶会', 'CCF A', 'CORE A*'],
+  ['Conference on Neural Information Processing Systems', 'ML三大顶会', 'CCF A', 'CORE A*'],
+  ['(ICLR 2024) The Twelfth International Conference on Learning Representations', 'ML三大顶会', 'CCF A', 'CORE A*'],
+  ['Transactions on Machine Learning Research', 'TMLR'],
+  ['(TMLR 2024) Transactions on Machine Learning Research', 'TMLR'],
+  ['(TMLR 2024 Reproducibility Certification) Transactions on Machine Learning …', 'TMLR'],
+  ['TMLR', 'TMLR'],
+  ['TMLR 2024', 'TMLR'],
+  ['TMLR 2024 Reproducibility Certification', 'TMLR'],
 ];
 
 // 这些出处不应产生任何徽章
@@ -128,6 +143,11 @@ const NEGATIVE = [
   'Companion Proceedings of the ACM Web Conference 2024',
   'Extended Abstracts of the 2024 CHI Conference on Human Factors in Computing Systems',
   'CVPR 2024 Demo Track',
+  '(ACL 2024) Findings of the Association for Computational Linguistics',
+  '(ACL 2024) Annual Meeting of the Association for Computational Linguistics: Short Papers',
+  '(EMNLP 2024) Empirical Methods in Natural Language Processing Workshops',
+  '(NeurIPS 2024) Conference on Neural Information Processing Systems Workshop',
+  '(ICLR 2024) International Conference on Learning Representations Workshop',
 ];
 
 // [出处原文, 不允许出现的徽章前缀...]
@@ -149,12 +169,19 @@ const FORBIDDEN = [
   ['… and Pattern Recognition', 'CCF B', 'SCI', 'IF '],
   // 可能是 Artificial Intelligence Review / in Medicine，不能按期刊 Artificial Intelligence（CCF A）标
   ['Artificial Intelligence …', 'CCF', 'SCI', 'IF '],
+  // TMLR 名称标识不能继承 JMLR 的分级，也不凭空生成数值或收录信息。
+  ['Transactions on Machine Learning Research', 'CCF', 'CORE', 'SCI', 'JCR', 'IF ', 'EI'],
+  ['(TMLR 2024) Transactions on Machine Learning Research', 'CCF', 'CORE', 'SCI', 'JCR', 'IF ', 'EI'],
+  ['(TMLR 2024 Reproducibility Certification) Transactions on Machine Learning …', 'CCF', 'CORE', 'SCI', 'JCR', 'IF ', 'EI'],
+  ['Journal of Machine Learning Research', 'TMLR'],
 ];
 
 // 搜索结果页的 .gs_a 整行文本 -> 必须出现的徽章前缀。
 //   是 Scholar 用来包住分隔短横线的不换行空格。
 const NB = ' ';
 const BYLINES = [
+  [`M Ku, D Jiang${NB}-${NB}(ACL 2024) The 62nd Annual Meeting of the Association for Computational …, 2024${NB}-${NB}aclanthology.org`, 'CCF A', 'CORE A*'],
+  [`D Jiang, X He${NB}-${NB}(TMLR 2024) Transactions on Machine Learning Research, 2024${NB}-${NB}openreview.net`, 'TMLR'],
   // 标准三段：作者 - 出处, 年份 - 站点
   [`J Hu, L Shen, G Sun${NB}-${NB}IEEE transactions on pattern analysis and machine intelligence, 2019${NB}-${NB}ieeexplore.ieee.org`,
     'CCF A', '计算机科学TOP', 'SCI升级版 计算机科学1区'],

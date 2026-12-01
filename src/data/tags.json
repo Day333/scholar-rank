@@ -32,6 +32,13 @@
         "IEEE International Conference on Data Engineering",
         "ACM SIGMOD-SIGACT-SIGAI Symposium on Principles of Database Systems"
       ]
+    },
+    {
+      "id": "tmlr",
+      "label": "TMLR",
+      "desc": "Transactions on Machine Learning Research · 期刊名称标识，不代表 CCF/CORE 等级、分区或影响因子。来源：https://jmlr.org/tmlr/",
+      "cls": "sr-tag-slate",
+      "names": ["Transactions on Machine Learning Research", "TMLR"]
     }
   ]
 }

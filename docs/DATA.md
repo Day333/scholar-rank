@@ -7,6 +7,7 @@
 | 徽章 | 含义 |
 | --- | --- |
 | `ML三大顶会` `数据库四大` | 自定义标记，命中后排在最前面，可自己增删 |
+| `TMLR` | Transactions on Machine Learning Research 的期刊名称标识，不代表 CCF/CORE 等级、分区或影响因子；随“自定义标记”开关显示 |
 | `CCF A/B/C` | CCF 推荐国际学术会议和期刊目录（第七版，2026） |
 | `CORE A*/A/B/C` | 澳大利亚 CORE 会议分级（ICORE2026） |
 | `ABDC A*` `ABS 4*` `AJG 2024 4*` | ABDC 2025、ABS/AJG 2021 和 AJG 2024 商科期刊评级 |
@@ -30,6 +31,7 @@
 | --- | --- |
 | CCF 推荐目录 2026（第七版） | [ccf.atom.im](https://ccf.atom.im/) ｜ [官方原文](https://www.ccf.org.cn/Academic_Evaluation/By_category/) |
 | CORE Conference Rankings（ICORE2026） | [portal.core.edu.au](https://portal.core.edu.au/conf-ranks/) |
+| TMLR 期刊名称 | [TMLR 官方主页](https://jmlr.org/tmlr/) |
 | 中科院分区表升级版 2025、JCR 2025、国际期刊预警名单 2025 | [hitfyd/ShowJCR](https://github.com/hitfyd/ShowJCR) |
 | EI Compendex Source List | [HiddenStrawberry/EI-COMPENDEX-SOURCE-LIST](https://github.com/HiddenStrawberry/EI-COMPENDEX-SOURCE-LIST) |
 | ABDC Journal Quality List 2025 | [ABDC 官方目录](https://abdc.edu.au/abdc-journal-quality-list/) ｜ [公开结构化数据](https://github.com/P-M-Ferreira/ranking/tree/main/journal-ranking-app/data) |

@@ -97,6 +97,8 @@
   // IEEE 风格的出处常以「简称 + 年份」开头："ICASSP 2026-2026 IEEE International Conference on …"。
   // 要求这个 token 至少有两个大写字母，免得把 "Nature 2023" 这种当成简称给剥掉。
   const LEAD_ACRONYM_YEAR = /^([A-Za-z][A-Za-z0-9'&.-]{1,13})\s+((19|20)\d{2})\b/;
+  // 个人主页也常写成 “(ACL 2024) The 62nd …” 或带认证说明的 “(TMLR 2024 Reproducibility Certification) …”。
+  const LEAD_PAREN_ACRONYM_YEAR = /^\(\s*([A-Za-z][A-Za-z0-9'&.-]{1,13})\s+(?:19|20)\d{2}\b[^()]*\)\s*/;
 
   function isAcronymToken(t) {
     return /^[A-Z]/.test(t) && /[A-Z][^A-Z]*[A-Z]/.test(t);
@@ -111,6 +113,11 @@
       for (const re of PREFIXES) {
         const next = out.replace(re, '');
         if (next !== out) { out = next.trim(); changed = true; }
+      }
+      const parenthesized = LEAD_PAREN_ACRONYM_YEAR.exec(out);
+      if (parenthesized && isAcronymToken(parenthesized[1])) {
+        out = out.slice(parenthesized[0].length).trim();
+        changed = true;
       }
       const lead = LEAD_ACRONYM_YEAR.exec(out);
       if (lead && isAcronymToken(lead[1])) {
@@ -229,6 +236,8 @@
     // 长出处被截断时括号里的简称会被切掉，这个前导简称往往是唯一还留着的线索。
     const lead = LEAD_ACRONYM_YEAR.exec(text);
     if (lead && isAcronymToken(lead[1])) pushAcronym(lead[1]);
+    const parenthesized = LEAD_PAREN_ACRONYM_YEAR.exec(text);
+    if (parenthesized && isAcronymToken(parenthesized[1])) pushAcronym(parenthesized[1]);
 
     // 出处一般位于逗号分段的最前面，取由长到短的前缀作候选。
     const parts = text.split(',').map((p) => p.trim()).filter(Boolean);

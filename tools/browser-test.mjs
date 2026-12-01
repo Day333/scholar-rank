@@ -355,8 +355,41 @@ try {
   await checkScreenshotAnnotations(exportPage, Buffer.from(clipboardPng), 'mono');
   await exportPage.screenshot({ path: output + '/extension-styles-preview.png', fullPage: true });
   await exportPage.close();
+  // Issue #2：在真实 content script 中复现截图里的出处，并检查附属轨道仍不继承主会等级。
+  const rankingPage = await context.newPage();
+  rankingPage.on('pageerror', (error) => errors.push(error.message));
+  await rankingPage.goto(`http://localhost:${port}/test/fixture.html`);
+  await rankingPage.waitForSelector('.sr-highlight-metrics');
+  const rankingCases = [
+    ['acl', '(ACL 2024) The 62nd Annual Meeting of the Association for Computational …', ['CCF A', 'CORE A*']],
+    ['emnlp', '(EMNLP 2023) Empirical Methods in Natural Language Processing, 7889-7901', ['CCF B', 'CORE A*']],
+    ['neurips', '(NeurIPS 2024) Conference on Neural Information Processing Systems', ['ML三大顶会', 'CCF A', 'CORE A*']],
+    ['tmlr', '(TMLR 2024) Transactions on Machine Learning Research', ['TMLR']],
+    ['tmlr-cert', '(TMLR 2024 Reproducibility Certification) Transactions on Machine Learning …', ['TMLR']],
+    ['findings', '(ACL 2024) Findings of the Association for Computational Linguistics', []],
+    ['workshop', '(EMNLP 2024) Empirical Methods in Natural Language Processing Workshops', []],
+  ];
+  await rankingPage.evaluate((cases) => {
+    const body = document.querySelector('#gsc_a_b tbody');
+    body.replaceChildren();
+    for (const [id, venue] of cases) {
+      const row = document.createElement('tr');
+      row.className = 'gsc_a_tr';
+      row.dataset.issue2 = id;
+      row.innerHTML = `<td class="gsc_a_t"><a class="gsc_a_at" href="/citations?citation_for_view=issue2:${id}">Issue 2: ${id}</a><div class="gs_gray">K He, S Ren</div><div class="gs_gray"></div></td><td class="gsc_a_c">10</td><td class="gsc_a_y">2024</td>`;
+      row.querySelectorAll('.gs_gray')[1].textContent = venue;
+      body.append(row);
+    }
+  }, rankingCases);
+  await rankingPage.waitForFunction(() => document.querySelectorAll('[data-issue2][data-sr-done]').length === 7);
+  for (const [id, , expected] of rankingCases) {
+    assert.deepEqual(await rankingPage.locator(`[data-issue2="${id}"] .sr-badge`).allTextContents(), expected, `Issue #2: ${id}`);
+  }
+  assert.match(await rankingPage.locator('[data-issue2="tmlr"] .sr-badge').getAttribute('title'), /不代表 CCF\/CORE/);
+  await rankingPage.screenshot({ path: output + '/issue-2-rankings.png', fullPage: true });
+  await rankingPage.close();
   assert.deepEqual(errors, [], '页面没有运行时异常');
-  console.log('浏览器验证通过：外国姓名、一作/末作、高亮、组合筛选、指标、动态加载、持久化，以及六种徽章风格的长列表 PNG 和剪贴板图片。');
+  console.log('浏览器验证通过：Issue #2 的 ACL/EMNLP/NeurIPS/TMLR、附属轨道排除、外国姓名、一作/末作、高亮、组合筛选、指标、动态加载、持久化，以及六种徽章风格的长列表 PNG 和剪贴板图片。');
   console.log(`预览与实际导出图片：${output}`);
 } finally {
   await browser?.close();

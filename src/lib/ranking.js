@@ -412,11 +412,11 @@
     }
 
     /** 命中哪些自定义标记：CCF 简称、CORE 简称、候选全称，任一命中即算。 */
-    findTags(names, ccfEntry, coreEntry) {
+    findTags(names, ccfEntry, coreEntry, acronyms = []) {
       if (!this.tags.length) return [];
       const ccfAbbr = ccfEntry && String(ccfEntry.abbr || '').toUpperCase();
       const coreAbbr = coreEntry && String(coreEntry.abbr || '').toUpperCase();
-      const keys = names.map(normalizeName).filter(Boolean);
+      const keys = [...names, ...acronyms].map(normalizeName).filter(Boolean);
       return this.tags.filter((g) =>
         (ccfAbbr && g.ccf.has(ccfAbbr))
         || (coreAbbr && g.core.has(coreAbbr))
@@ -457,7 +457,7 @@
           jr = { entry: frag.journal.entry, matchedName: frag.journal.entry.n, via: frag.journal.via };
         }
         if (jr) { result.journal = jr.entry; result.matchedName = jr.matchedName; result.via = result.via || jr.via; }
-        result.tags = this.findTags(names, result.ccf, result.core);
+        result.tags = this.findTags(names, result.ccf, result.core, acronyms);
         if (!result.matchedName) {
           const hit = ccf || core;
           if (hit) result.matchedName = hit.entry.abbr || hit.entry.name;

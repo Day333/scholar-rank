@@ -1,8 +1,8 @@
 # Chrome Web Store submission
 
-Version: 1.2.5
+Version: 1.2.6
 
-Publication status: Version 1.2.4 is published on the Chrome Web Store. Version 1.2.5 fixes screenshot annotations.
+Publication status: Version 1.2.6 is packaged and ready to submit. Google requires publisher reauthentication before submission.
 
 Store listing: https://chromewebstore.google.com/detail/pjeccpgooejgnnbcjickjcgoamnghile
 
@@ -59,7 +59,7 @@ Dashboard data categories: Personally identifiable information (profile/author n
 
 ## Reviewer test instructions
 
-No login or payment is required. Open https://scholar.google.com/citations?user=2SvHNeQAAAAJ&hl=en or Scholar search results. Badges appear beside venues. On a profile, try Paper statistics: First, Last, Highlight author name, year filters and Copy/Download screenshot. Version 1.2.5 preserves venue badges, author highlighting and statistics in both PNG exports, including papers below the viewport. Code and styles are bundled. Google may show its own CAPTCHA; this extension does not bypass it.
+No login or payment is required. Open https://scholar.google.com/citations?user=2SvHNeQAAAAJ&hl=en or Scholar search results. Badges appear beside venues. On a profile, try Paper statistics: First, Last, Highlight author name, year filters and Copy/Download screenshot. Both PNG exports retain venue badges, author highlighting and statistics, including papers below the viewport. In Settings, test `(ACL 2024) The 62nd Annual Meeting of the Association for Computational …` and `(TMLR 2024) Transactions on Machine Learning Research`. ACL displays its catalog rankings; TMLR displays a journal identity label. Code and styles are bundled. Google may show its own CAPTCHA; this extension does not bypass it.
 
 Screenshot source: tools/store-assets.mjs renders the extension's local preview with example papers, at 1280 × 800 pixels. These are demonstrations of the shipped UI, not a claim about a live Scholar profile.
 
@@ -68,3 +68,5 @@ Screenshot source: tools/store-assets.mjs renders the extension's local preview 
 November 25, 2026: version 1.2.4 addresses rejection reference Yellow Argon. Removed the enumerated ranking-directory names from both the manifest short description and the store's Chinese description. The listing describes the user-facing features without keyword lists. Runtime code, permissions, and ranking datasets are unchanged.
 
 Version 1.2.5: restores bundled extension CSS in the screenshot's cloned document so exported PNGs retain badges, author highlights, filtering and statistics. Converts modern badge colors only in the screenshot copy for compatibility with the bundled renderer. No new permissions or remote code. Browser regression coverage checks the actual downloaded and clipboard PNGs with extension-style CSS outside the page DOM, all six badge themes, and papers below the viewport.
+
+Version 1.2.6: fixes issue #2's missing badges for parenthesized venue/year prefixes, including truncated ACL names, and completes EMNLP and NeurIPS aliases across both ranking catalogs. Adds a TMLR journal identity label, including certification-prefixed and truncated names; this label does not claim a ranking, quartile, or impact factor. Findings, workshops and short-paper tracks still do not inherit main-conference rankings. No new permissions, data processing, or remote code.

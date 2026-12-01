@@ -42,6 +42,7 @@ Scholar 上的出处写法非常不统一，所以匹配分五步，见
 [src/lib/normalize.js](../src/lib/normalize.js) 与 [src/lib/ranking.js](../src/lib/ranking.js)：
 
 1. **候选名生成** —— 剥掉卷期页码、`Proceedings of the`、届次与年份前缀、
+   前导括号中的简称、年份与认证说明（如 `(ACL 2024)`、`(TMLR 2024 Reproducibility Certification)`），
    IEEE 风格的前导「简称+年份」（`ICASSP 2026-2026 IEEE International Conference on …`）、尾部括号，
    按逗号切段后生成一组由长到短的候选串；同时抽出括号里和开头的会议简称。
 2. **归一化** —— 去符号、展开常见缩写（`Trans.`→`transactions`、`J.`→`journal`…）、
@@ -99,6 +100,7 @@ CCF 与 CORE 共用同一套索引和匹配逻辑，别名表也共用 —— `n
 `ccf` / `core` 填两套目录里的简称（两边简称不一样时各填各的），`names` 填出处全称
 （归一化后匹配，用来兜住两套目录都没收的会议），三者任一命中即算。
 `cls` 可选 `sr-tag-rose` / `sr-tag-bronze` / `sr-tag-amber` / `sr-tag-violet` / `sr-tag-slate`。
+`names` 也可以包含明确的出处简称；这样即使正文刊名被截断，前导简称仍可命中。内置 `TMLR` 是期刊名称标识，不代表任何目录等级，来源见 [徽章与数据来源](DATA.md)。
 改完刷新扩展即可，不需要重新构建数据。
 
 ## 外观风格
@@ -129,6 +131,7 @@ npm run probe -- "IEEE Internet of Things Journal 11 (3), 4000-4012"
 不会使用个人浏览器配置；仅在测试上下文授予剪贴板权限，用于验证实际 PNG 图片。
 测试覆盖作者链接保留、跨文本节点的姓名高亮、截断末作、角色并集、年份和分类交集、动态加载、刷新保留选项及开关清理。
 截图回归使用不出现在页面 DOM 中的样式表模拟扩展注入 CSS，检查实际下载和剪贴板 PNG 中的首尾评级徽章、作者高亮与统计颜色，覆盖六种徽章风格和超出视口的长论文列表。
+Issue #2 的回归还覆盖带括号年份的 ACL、EMNLP、NeurIPS 与 TMLR（含认证及截断写法），并确认 Findings、Workshop 和 Short Papers 不继承主会等级。
 生成的预览图和实际导出 PNG 位于 `tools/.cache/browser/`。`SR_TEST_PORT` 可更改默认测试端口 8129。
 
 ## 本地预览

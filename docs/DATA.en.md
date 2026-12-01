@@ -7,6 +7,7 @@
 | Badge | Meaning |
 | --- | --- |
 | `ML三大顶会`, `数据库四大` | Custom groups for the three major ML conferences and four major database conferences; editable in the bundled tag file |
+| `TMLR` | Journal identity label for Transactions on Machine Learning Research, controlled by Custom tags; it does not imply a CCF/CORE rank, quartile, or impact factor |
 | `CCF A/B/C` | CCF recommended conferences and journals, seventh edition (2026) |
 | `CORE A*/A/B/C` | CORE conference rankings (ICORE2026) |
 | `ABDC A*`, `ABS 4*`, `AJG 2024 4*` | ABDC 2025, ABS/AJG 2021, and AJG 2024 business journal ratings |
@@ -30,6 +31,7 @@ Preprints receive a platform label without a venue ranking; dissertations and pa
 | --- | --- |
 | CCF 2026, seventh edition | [ccf.atom.im](https://ccf.atom.im/) · [CCF directory](https://www.ccf.org.cn/Academic_Evaluation/By_category/) |
 | CORE (ICORE2026) | [CORE Conference Rankings](https://portal.core.edu.au/conf-ranks/) |
+| TMLR journal identity | [TMLR official website](https://jmlr.org/tmlr/) |
 | CAS journal divisions 2025, JCR 2025, journal warning list 2025 | [hitfyd/ShowJCR](https://github.com/hitfyd/ShowJCR) |
 | EI Compendex source list | [HiddenStrawberry/EI-COMPENDEX-SOURCE-LIST](https://github.com/HiddenStrawberry/EI-COMPENDEX-SOURCE-LIST) |
 | ABDC 2025 | [ABDC](https://abdc.edu.au/abdc-journal-quality-list/) · [structured data](https://github.com/P-M-Ferreira/ranking/tree/main/journal-ranking-app/data) |
