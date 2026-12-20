@@ -33,7 +33,7 @@
 | CORE Conference Rankings（ICORE2026） | [portal.core.edu.au](https://portal.core.edu.au/conf-ranks/) |
 | TMLR 期刊名称 | [TMLR 官方主页](https://jmlr.org/tmlr/) |
 | 中科院分区表升级版 2025、JCR 2025、国际期刊预警名单 2025 | [hitfyd/ShowJCR](https://github.com/hitfyd/ShowJCR) |
-| EI Compendex Source List | [HiddenStrawberry/EI-COMPENDEX-SOURCE-LIST](https://github.com/HiddenStrawberry/EI-COMPENDEX-SOURCE-LIST) |
+| EI Compendex Source List | [HiddenStrawberry/EI-COMPENDEX-SOURCE-LIST](https://github.com/HiddenStrawberry/EI-COMPENDEX-SOURCE-LIST)；[IEEE CCIS 2023 补充收录记录](https://www.ei-cn.com/Message/29.html)（检索号 20234414981550） |
 | ABDC Journal Quality List 2025 | [ABDC 官方目录](https://abdc.edu.au/abdc-journal-quality-list/) ｜ [公开结构化数据](https://github.com/P-M-Ferreira/ranking/tree/main/journal-ranking-app/data) |
 | ABS / Academic Journal Guide 2021、AJG 2024 | [Chartered ABS AJG](https://charteredabs.org/academic-journal-guide-2024/) ｜ [公开结构化数据](https://github.com/jusi-aalto/biz-journals) |
 | UTD24、FT50 | [UT Dallas 官方目录](https://jsom.utdallas.edu/the-utd-top-100-business-school-research-rankings/index.php) ｜ [FT50 结构化数据](https://github.com/jusi-aalto/biz-journals) |
@@ -42,7 +42,7 @@
 
 感谢以上项目的整理工作。分区与影响因子数据归各自版权方所有，本项目聚合并随扩展提供，用于本机匹配与展示。
 
-匹配基于刊名字符串，同名、改名和新刊可能出现漏标或误标。扩展提供的 EI 目录为 2019 版。
+匹配基于刊名字符串，同名、改名和新刊可能出现漏标或误标。扩展提供的 EI 目录为 2019 版，并补充有收录记录的会议。单篇论文的实际 EI 收录状态以检索记录为准。
 用于职称评定、学位审核等正式场合时，请核对相应官方来源。
 
 ## 首页预览图

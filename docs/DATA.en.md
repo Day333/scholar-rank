@@ -33,7 +33,7 @@ Preprints receive a platform label without a venue ranking; dissertations and pa
 | CORE (ICORE2026) | [CORE Conference Rankings](https://portal.core.edu.au/conf-ranks/) |
 | TMLR journal identity | [TMLR official website](https://jmlr.org/tmlr/) |
 | CAS journal divisions 2025, JCR 2025, journal warning list 2025 | [hitfyd/ShowJCR](https://github.com/hitfyd/ShowJCR) |
-| EI Compendex source list | [HiddenStrawberry/EI-COMPENDEX-SOURCE-LIST](https://github.com/HiddenStrawberry/EI-COMPENDEX-SOURCE-LIST) |
+| EI Compendex source list | [HiddenStrawberry/EI-COMPENDEX-SOURCE-LIST](https://github.com/HiddenStrawberry/EI-COMPENDEX-SOURCE-LIST) and [supplementary IEEE CCIS 2023 indexing record](https://www.ei-cn.com/Message/29.html) (accession 20234414981550) |
 | ABDC 2025 | [ABDC](https://abdc.edu.au/abdc-journal-quality-list/) · [structured data](https://github.com/P-M-Ferreira/ranking/tree/main/journal-ranking-app/data) |
 | ABS/AJG 2021 and AJG 2024 | [Chartered ABS](https://charteredabs.org/academic-journal-guide-2024/) · [structured data](https://github.com/jusi-aalto/biz-journals) |
 | UTD24 and FT50 | [UT Dallas](https://jsom.utdallas.edu/the-utd-top-100-business-school-research-rankings/index.php) · [FT50 structured data](https://github.com/jusi-aalto/biz-journals) |
@@ -42,7 +42,7 @@ Preprints receive a platform label without a venue ranking; dissertations and pa
 
 Thanks to the projects and organizations that make these datasets available. Rankings and impact-factor data remain the property of their respective rights holders. Datasets are bundled for local lookup and display.
 
-Matching uses venue names and can miss or misidentify renamed, ambiguous, or newly added venues. The bundled EI list is the 2019 edition.
+Matching uses venue names and can miss or misidentify renamed, ambiguous, or newly added venues. The bundled EI list is the 2019 edition with supplementary conference indexing records. Verify individual papers in the indexing database.
 Check the relevant official source for formal assessment, promotion, funding, or degree requirements.
 
 ## Homepage preview

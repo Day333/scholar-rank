@@ -43,6 +43,7 @@ Scholar 上的出处写法非常不统一，所以匹配分五步，见
 
 1. **候选名生成** —— 剥掉卷期页码、`Proceedings of the`、届次与年份前缀、
    前导括号中的简称、年份与认证说明（如 `(ACL 2024)`、`(TMLR 2024 Reproducibility Certification)`），
+   开头的表情/星号、末尾的 Oral/Poster 报告形式，以及与简称连写的年份（如 `IEEE CCIS2023`），
    IEEE 风格的前导「简称+年份」（`ICASSP 2026-2026 IEEE International Conference on …`）、尾部括号，
    按逗号切段后生成一组由长到短的候选串；同时抽出括号里和开头的会议简称。
 2. **归一化** —— 去符号、展开常见缩写（`Trans.`→`transactions`、`J.`→`journal`…）、
@@ -64,6 +65,7 @@ Scholar 上的出处写法非常不统一，所以匹配分五步，见
    另有 [src/data/aliases.json](../src/data/aliases.json) 手工兜住
    `Advances in Neural Information Processing Systems → NeurIPS`、
    `Proceedings of the ACM on Management of Data → SIGMOD` 这类硬骨头。
+   `aliases.json` 的 `eiVenues` 补充了有收录记录的 EI 会议，明确命中后使用 EI 徽章并排除相似会议的模糊评级。
 
 **截断到认不出时的补全**（[src/content/scholar.js](../src/content/scholar.js)）：搜索结果里的出处可能被截得
 只剩 `Information …`，上面几步都认不出。这时用结果条目上的 `data-cid` 请求 Scholar 的「引用」接口

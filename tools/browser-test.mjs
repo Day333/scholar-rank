@@ -368,6 +368,11 @@ try {
     ['tmlr-cert', '(TMLR 2024 Reproducibility Certification) Transactions on Machine Learning …', ['TMLR']],
     ['findings', '(ACL 2024) Findings of the Association for Computational Linguistics', []],
     ['workshop', '(EMNLP 2024) Empirical Methods in Natural Language Processing Workshops', []],
+    ['acmmm-oral', '✨ ACM MM 2025 Oral', ['CCF A', 'CORE A*']],
+    ['acmmm-asia', 'ACM MM Asia 2025 Oral', ['CCF C', 'CORE C']],
+    ['ccis', 'IEEE CCIS 2023', ['EI检索']],
+    ['ccis-full', '2023 IEEE 9th International Conference on Cloud Computing and Intelligent Systems (CCIS), 176-181', ['EI检索']],
+    ['acmmm-workshop', '✨ ACM MM 2025 Oral Workshop', []],
   ];
   await rankingPage.evaluate((cases) => {
     const body = document.querySelector('#gsc_a_b tbody');
@@ -381,15 +386,16 @@ try {
       body.append(row);
     }
   }, rankingCases);
-  await rankingPage.waitForFunction(() => document.querySelectorAll('[data-issue2][data-sr-done]').length === 7);
+  await rankingPage.waitForFunction((count) => document.querySelectorAll('[data-issue2][data-sr-done]').length === count, rankingCases.length);
   for (const [id, , expected] of rankingCases) {
     assert.deepEqual(await rankingPage.locator(`[data-issue2="${id}"] .sr-badge`).allTextContents(), expected, `Issue #2: ${id}`);
   }
   assert.match(await rankingPage.locator('[data-issue2="tmlr"] .sr-badge').getAttribute('title'), /不代表 CCF\/CORE/);
-  await rankingPage.screenshot({ path: output + '/issue-2-rankings.png', fullPage: true });
+  assert.match(await rankingPage.locator('[data-issue2="ccis"] .sr-ei').getAttribute('title'), /20234414981550/);
+  await rankingPage.screenshot({ path: output + '/venue-rankings.png', fullPage: true });
   await rankingPage.close();
   assert.deepEqual(errors, [], '页面没有运行时异常');
-  console.log('浏览器验证通过：Issue #2 的 ACL/EMNLP/NeurIPS/TMLR、附属轨道排除、外国姓名、一作/末作、高亮、组合筛选、指标、动态加载、持久化，以及六种徽章风格的长列表 PNG 和剪贴板图片。');
+  console.log('浏览器验证通过：ACL/EMNLP/NeurIPS/TMLR、ACM MM Oral、IEEE CCIS、附属轨道排除、外国姓名、一作/末作、高亮、组合筛选、指标、动态加载、持久化，以及六种徽章风格的长列表 PNG 和剪贴板图片。');
   console.log(`预览与实际导出图片：${output}`);
 } finally {
   await browser?.close();

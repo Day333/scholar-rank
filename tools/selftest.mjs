@@ -114,6 +114,18 @@ const CASES = [
   ['TMLR', 'TMLR'],
   ['TMLR 2024', 'TMLR'],
   ['TMLR 2024 Reproducibility Certification', 'TMLR'],
+  // 个人主页手动编辑的出处：装饰符号、会议年份和报告形式。
+  ['✨ ACM MM 2025 Oral', 'CCF A', 'CORE A*'],
+  ['ACM MM 2025 (Oral)', 'CCF A', 'CORE A*'],
+  ['ACM MM2025 Poster Presentation', 'CCF A', 'CORE A*'],
+  ['★ CVPR 2025 Oral', 'CCF A', 'CORE A*'],
+  ['ACM MM Asia 2025 Oral', 'CCF C', 'CORE C'],
+  ['IEEE CCIS 2023', 'EI检索'],
+  ['IEEE CCIS2023', 'EI检索'],
+  ['2023 IEEE 9th International Conference on Cloud Computing and Intelligent Systems (CCIS), 176-181', 'EI检索'],
+  ['9th IEEE International Conference on Cloud Computing and Intelligence Systems', 'EI检索'],
+  ['IEEE International Conference on Cloud Computing', 'CCF C', 'CORE B'],
+  ['Communications in Computer and Information Science', 'EI检索'],
 ];
 
 // 这些出处不应产生任何徽章
@@ -148,6 +160,8 @@ const NEGATIVE = [
   '(EMNLP 2024) Empirical Methods in Natural Language Processing Workshops',
   '(NeurIPS 2024) Conference on Neural Information Processing Systems Workshop',
   '(ICLR 2024) International Conference on Learning Representations Workshop',
+  '✨ ACM MM 2025 Oral Workshop',
+  'ACM MM 2025 Demo Track',
 ];
 
 // [出处原文, 不允许出现的徽章前缀...]
@@ -174,12 +188,18 @@ const FORBIDDEN = [
   ['(TMLR 2024) Transactions on Machine Learning Research', 'CCF', 'CORE', 'SCI', 'JCR', 'IF ', 'EI'],
   ['(TMLR 2024 Reproducibility Certification) Transactions on Machine Learning …', 'CCF', 'CORE', 'SCI', 'JCR', 'IF ', 'EI'],
   ['Journal of Machine Learning Research', 'TMLR'],
+  ['IEEE CCIS 2023', 'CCF', 'CORE', 'IEEE CCIS'],
+  ['2023 IEEE 9th International Conference on Cloud Computing and Intelligent Systems (CCIS), 176-181', 'CCF', 'CORE'],
+  ['9th IEEE International Conference on Cloud Computing and Intelligence Systems', 'CCF', 'CORE'],
+  ['ACM MM Asia 2025 Oral', 'CCF A', 'CORE A*'],
 ];
 
 // 搜索结果页的 .gs_a 整行文本 -> 必须出现的徽章前缀。
 //   是 Scholar 用来包住分隔短横线的不换行空格。
 const NB = ' ';
 const BYLINES = [
+  [`K Ding, F Fan${NB}-${NB}✨ ACM MM 2025 Oral, 2025${NB}-${NB}dl.acm.org`, 'CCF A', 'CORE A*'],
+  [`K Ding, S Zhang${NB}-${NB}IEEE CCIS 2023, 2023${NB}-${NB}ieeexplore.ieee.org`, 'EI检索'],
   [`M Ku, D Jiang${NB}-${NB}(ACL 2024) The 62nd Annual Meeting of the Association for Computational …, 2024${NB}-${NB}aclanthology.org`, 'CCF A', 'CORE A*'],
   [`D Jiang, X He${NB}-${NB}(TMLR 2024) Transactions on Machine Learning Research, 2024${NB}-${NB}openreview.net`, 'TMLR'],
   // 标准三段：作者 - 出处, 年份 - 站点

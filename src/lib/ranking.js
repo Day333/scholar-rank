@@ -98,6 +98,14 @@
       const journalData = data.journals;
       this.journals = (journalData && journalData.journals) || {};
       this.journalAliases = (journalData && journalData.aliases) || {};
+      // 新增的 EI 会议补充目录只按明确名称匹配，避免混淆名称相似的会议或出版系列。
+      this.eiVenues = new Map();
+      for (const venue of aliasData.eiVenues || []) {
+        const rec = { n: venue.name, ei: 1, eiSource: venue.source, eiEvidence: venue.evidence };
+        for (const name of [venue.name, ...(venue.aliases || [])]) {
+          this.eiVenues.set(normalizeName(name), rec);
+        }
+      }
       this.journalMeta = { generatedAt: journalData && journalData.generatedAt, count: journalData && journalData.count };
       this.ccfMeta = { version: data.ccf && data.ccf.version, count: data.ccf && data.ccf.count };
       this.coreMeta = { version: data.core && data.core.version, count: data.core && data.core.count };
@@ -332,7 +340,7 @@
      * @param {{head:boolean, tail:boolean, name:boolean}|null} cut 出处被省略号截断的位置
      *   （含义见 venueCandidates 的 truncatedHead / truncatedTail / truncatedName），未截断为 null
      */
-    findConf(index, names, acronyms, cut) {
+    findConf(index, names, acronyms, cut, allowFuzzy = true) {
       if (!index) return null;
       for (const n of names) {
         const key = normalizeName(n);
@@ -362,7 +370,7 @@
         // 不允许模糊匹配重新猜测已经无法唯一确定的截断出处。
         return null;
       }
-      if (!this.options.fuzzyConf) return null;
+      if (!allowFuzzy || !this.options.fuzzyConf) return null;
       // 会议名在 Scholar 上常带届次 / 主办方前后缀，退化到 token 包含度匹配。
       let best = null;
       for (const n of names.slice(0, 6)) {
@@ -435,22 +443,24 @@
       const result = { kind, raw, truncated, preprintName };
       const cut = truncated ? { head: truncatedHead, tail: truncatedTail, name: truncatedName } : null;
       if (kind === 'normal') {
+        // 先识别已知的 EI 会议，防止 CCIS 全称被模糊匹配为 IEEE CLOUD。
+        const eiVenue = names.map((name) => this.eiVenues.get(normalizeName(name))).find(Boolean);
         const frag = (cut && cut.head && this.findFragment(names, cut.tail)) || {};
-        let ccf = this.findConf(this.ccf, names, acronyms, cut) || frag.ccf;
+        let ccf = this.findConf(this.ccf, names, acronyms, cut, !eiVenue) || frag.ccf;
         const ccfSecondary = ccf && secondaryTrackReason(raw, ccf.entry);
         if (ccfSecondary) {
           result.secondaryTrack = ccfSecondary;
           ccf = null;
         }
         if (ccf) { result.ccf = ccf.entry; result.via = ccf.via; }
-        let core = this.findConf(this.core, names, acronyms, cut) || frag.core;
+        let core = this.findConf(this.core, names, acronyms, cut, !eiVenue) || frag.core;
         const coreSecondary = core && secondaryTrackReason(raw, core.entry);
         if (coreSecondary) {
           result.secondaryTrack = result.secondaryTrack || coreSecondary;
           core = null;
         }
         if (core) { result.core = core.entry; result.coreVia = core.via; }
-        let jr = this.findJournal(names, cut);
+        let jr = eiVenue ? { entry: eiVenue, matchedName: eiVenue.n, via: 'EI 补充目录' } : this.findJournal(names, cut);
         if (!jr && frag.journal
           && (!ccf || Ranking.sameVenue(this.ccf, ccf.entry, frag.journal.entry))
           && (!core || Ranking.sameVenue(this.core, core.entry, frag.journal.entry))) {
@@ -593,7 +603,8 @@
         });
       }
       if (o.showEi && j.ei) {
-        out.push({ key: 'ei', text: 'EI检索', cls: 'sr-ei', title: 'EI Compendex 收录（目录版本见设置页）' });
+        const title = j.eiSource ? `EI Compendex 会议录收录记录\n${j.n}\n${j.eiEvidence}\n${j.eiSource}` : 'EI Compendex 收录（目录版本见设置页）';
+        out.push({ key: 'ei', text: 'EI检索', cls: 'sr-ei', title });
       }
       if (o.showCas && j.zone && j.cat) {
         const sub = j.sub ? `\n小类：${j.sub[0]} ${j.sub[1]}区` : '';

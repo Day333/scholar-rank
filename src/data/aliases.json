@@ -58,6 +58,9 @@
     "Conference of the North American Chapter of the Association for Computational Linguistics": "NAACL",
     "ACM International Conference on Multimedia": "ACM MM",
     "ACM Multimedia Conference": "ACM MM",
+    "ACM MM Asia": "MMAsia",
+    "ACM Multimedia Asia": "MMAsia",
+    "ACM International Conference on Multimedia in Asia": "MMAsia",
     "International Conference for High Performance Computing, Networking, Storage and Analysis": "SC",
     "ACM Conference on Human Factors in Computing Systems": "CHI",
     "CHI Conference on Human Factors in Computing Systems": "CHI",
@@ -87,7 +90,22 @@
     "SIGKDD": "KDD",
     "S&P": "SP",
     "ACM MM": "ACMMM",
+    "MMAsia": "MM_Asia",
     "USENIX Security": "USENIX-Security",
     "ACM SIGOPS ATC": "USENIX"
-  }
+  },
+  "eiVenuesComment": "EI 旧目录之外有收录依据的会议补充记录，仅按明确的全称或简称匹配，用于已有 EI 徽章。",
+  "eiVenues": [
+    {
+      "name": "IEEE International Conference on Cloud Computing and Intelligent Systems",
+      "aliases": [
+        "IEEE CCIS",
+        "IEEE International Conference on Cloud Computing and Intelligence Systems",
+        "International Conference on Cloud Computing and Intelligent Systems",
+        "International Conference on Cloud Computing and Intelligence Systems"
+      ],
+      "source": "https://www.ei-cn.com/Message/29.html",
+      "evidence": "CCIS 2023 proceedings, Compendex accession 20234414981550"
+    }
+  ]
 }

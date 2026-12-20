@@ -1,8 +1,8 @@
 # Chrome Web Store submission
 
-Version: 1.2.6
+Version: 1.2.7
 
-Publication status: Version 1.2.6 was submitted for Chrome Web Store review on December 2, 2026, with automatic publication enabled. Version 1.2.5 remains the published version while review is pending.
+Publication status: Version 1.2.7 is prepared for review. Version 1.2.6 was submitted with automatic publication enabled.
 
 Store listing: https://chromewebstore.google.com/detail/pjeccpgooejgnnbcjickjcgoamnghile
 
@@ -70,3 +70,5 @@ November 25, 2026: version 1.2.4 addresses rejection reference Yellow Argon. Rem
 Version 1.2.5: restores bundled extension CSS in the screenshot's cloned document so exported PNGs retain badges, author highlights, filtering and statistics. Converts modern badge colors only in the screenshot copy for compatibility with the bundled renderer. No new permissions or remote code. Browser regression coverage checks the actual downloaded and clipboard PNGs with extension-style CSS outside the page DOM, all six badge themes, and papers below the viewport.
 
 Version 1.2.6: fixes issue #2's missing badges for parenthesized venue/year prefixes, including truncated ACL names, and completes EMNLP and NeurIPS aliases across both ranking catalogs. Adds a TMLR journal identity label, including certification-prefixed and truncated names; this label does not claim a ranking, quartile, or impact factor. Findings, workshops and short-paper tracks still do not inherit main-conference rankings. No new permissions, data processing, or remote code.
+
+Version 1.2.7: recognizes decorative characters, Oral/Poster suffixes and compact venue/year abbreviations. `✨ ACM MM 2025 Oral` now displays CCF A and CORE A*. IEEE CCIS displays the EI badge from a supplementary proceedings indexing record and avoids the incorrect fuzzy match to IEEE CLOUD. ACM Multimedia Asia retains its separate CCF C and CORE C ratings. No new permissions or remote code.

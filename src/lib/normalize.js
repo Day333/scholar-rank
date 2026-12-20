@@ -128,6 +128,8 @@
         .replace(/^\s*[-]\s*/, '')
         .replace(/^(19|20)\d{2}(\s*[-/]\s*(19|20)?\d{2})?\s+/, '')
         .replace(/^\d{1,3}(st|nd|rd|th)\s+/i, '')
+        // 有时年份之后是出版方再跟届次，如 2023 IEEE 9th International Conference。
+        .replace(/^(IEEE|ACM)\s+\d{1,3}(?:st|nd|rd|th)\s+/i, '$1 ')
         .trim();
       if (next !== out) { out = next; changed = true; }
     }
@@ -142,6 +144,10 @@
       prev = out;
       out = out
         .replace(/[\s,;:]+$/, '')
+        // 本人编辑的 Scholar 出处常附带报告形式，例如 ACM MM 2025 Oral 或 2025 (Poster)。
+        .replace(/\s+(?:[-–—]\s*)?(?:[([]\s*)?(?:oral|poster)(?:\s+presentation)?\s*[)\]]?$/i, '')
+        // 连写的会议简称和年份，例如 IEEE CCIS2023、ACM MM2025。
+        .replace(/\b([A-Z]{2,12})(?:(?:19|20)\d{2})$/, '$1')
         // "30 (6), 351" / "44 (11)" / "1-10"
         .replace(/[\s,]+\(?\d+[\d\s\-/]*\)?$/, '')
         .replace(/[\s,]+\(\s*\d+[^()]*\)$/, '')
@@ -225,7 +231,9 @@
       if (v && v.length >= 2 && v.length <= 12 && !acronyms.includes(v)) acronyms.push(v);
     };
 
-    const text = String(raw).replace(/…/g, '').replace(/\.\.\./g, '').replace(/\s+/g, ' ').trim();
+    const text = String(raw).replace(/…/g, '').replace(/\.\.\./g, '')
+      // 清理用户加在出处开头的星号/表情，保留刊名内部符号。
+      .replace(/^[\s\p{S}*\uFE0E\uFE0F\u200D]+/u, '').replace(/\s+/g, ' ').trim();
 
     // 括号里的大写缩写通常就是会议简称："... (ICRA)"
     for (const m of text.matchAll(/\(([A-Za-z][A-Za-z0-9'&-]{1,11})\)/g)) {
