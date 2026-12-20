@@ -2,7 +2,7 @@
 
 Version: 1.2.7
 
-Publication status: Version 1.2.7 is prepared for review. Version 1.2.6 was submitted with automatic publication enabled.
+Publication status: Version 1.2.7 was submitted for Chrome Web Store review on December 20, 2026, with automatic publication enabled. Version 1.2.6 remains the published version while review is pending.
 
 Store listing: https://chromewebstore.google.com/detail/pjeccpgooejgnnbcjickjcgoamnghile
 
