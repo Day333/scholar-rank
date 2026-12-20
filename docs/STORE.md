@@ -1,6 +1,6 @@
 # Chrome Web Store submission
 
-Version: 1.2.7
+Version: 1.2.8
 
 Publication status: Version 1.2.7 was submitted for Chrome Web Store review on December 20, 2026, with automatic publication enabled. Version 1.2.6 remains the published version while review is pending.
 
@@ -72,3 +72,5 @@ Version 1.2.5: restores bundled extension CSS in the screenshot's cloned documen
 Version 1.2.6: fixes issue #2's missing badges for parenthesized venue/year prefixes, including truncated ACL names, and completes EMNLP and NeurIPS aliases across both ranking catalogs. Adds a TMLR journal identity label, including certification-prefixed and truncated names; this label does not claim a ranking, quartile, or impact factor. Findings, workshops and short-paper tracks still do not inherit main-conference rankings. No new permissions, data processing, or remote code.
 
 Version 1.2.7: recognizes decorative characters, Oral/Poster suffixes and compact venue/year abbreviations. `✨ ACM MM 2025 Oral` now displays CCF A and CORE A*. IEEE CCIS displays the EI badge from a supplementary proceedings indexing record and avoids the incorrect fuzzy match to IEEE CLOUD. ACM Multimedia Asia retains its separate CCF C and CORE C ratings. No new permissions or remote code.
+
+Version 1.2.8: recognizes the actual truncated CCIS venue name displayed on Scholar profiles. Ambiguous shortened names shared by CCIS and other conferences are left unranked unless an explicit catalog acronym identifies the venue.

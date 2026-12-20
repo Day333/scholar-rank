@@ -372,6 +372,8 @@ try {
     ['acmmm-asia', 'ACM MM Asia 2025 Oral', ['CCF C', 'CORE C']],
     ['ccis', 'IEEE CCIS 2023', ['EI检索']],
     ['ccis-full', '2023 IEEE 9th International Conference on Cloud Computing and Intelligent Systems (CCIS), 176-181', ['EI检索']],
+    ['ccis-truncated', '2023 IEEE 9th international conference on cloud computing and intelligent …, 2023', ['EI检索']],
+    ['ccis-ambiguous', 'IEEE International Conference on Cloud Computing …', []],
     ['acmmm-workshop', '✨ ACM MM 2025 Oral Workshop', []],
   ];
   await rankingPage.evaluate((cases) => {

@@ -419,6 +419,30 @@
       return null;
     }
 
+    /** Resolve supplemental EI entries, including unambiguous truncated venue names. */
+    findEiVenue(names, cut) {
+      if (cut?.head) return {};
+      let ambiguous = false;
+      for (const name of names) {
+        const key = normalizeName(name);
+        const exact = this.eiVenues.get(key);
+        if (!cut?.name) {
+          if (exact) return { entry: exact };
+          continue;
+        }
+        if (!exact && key.length < this.options.minPrefixLength) continue;
+        const entry = Ranking.uniquePrefixMatch(this.eiVenues, key);
+        if (!entry) continue;
+        // Include the regular catalogs when deciding whether a shortened name is unique.
+        // IEEE International Conference on Cloud Computing … could be CLOUD or CCIS.
+        const otherConference = [this.ccf, this.core].some((index) => index.prefixPairs.some(([candidate]) => candidate.startsWith(key)));
+        const otherJournal = Object.keys(this.journals).some((candidate) => candidate.startsWith(key));
+        if (otherConference || otherJournal) { ambiguous = true; continue; }
+        return { entry };
+      }
+      return { ambiguous };
+    }
+
     /** 命中哪些自定义标记：CCF 简称、CORE 简称、候选全称，任一命中即算。 */
     findTags(names, ccfEntry, coreEntry, acronyms = []) {
       if (!this.tags.length) return [];
@@ -444,7 +468,9 @@
       const cut = truncated ? { head: truncatedHead, tail: truncatedTail, name: truncatedName } : null;
       if (kind === 'normal') {
         // 先识别已知的 EI 会议，防止 CCIS 全称被模糊匹配为 IEEE CLOUD。
-        const eiVenue = names.map((name) => this.eiVenues.get(normalizeName(name))).find(Boolean);
+        const { entry: eiVenue, ambiguous } = this.findEiVenue(names, cut);
+        const knownAcronym = acronyms.some((a) => this.ccf.byAbbr.has(a) || this.core.byAbbr.has(a));
+        if (ambiguous && !knownAcronym) { this.cache.set(raw, result); return result; }
         const frag = (cut && cut.head && this.findFragment(names, cut.tail)) || {};
         let ccf = this.findConf(this.ccf, names, acronyms, cut, !eiVenue) || frag.ccf;
         const ccfSecondary = ccf && secondaryTrackReason(raw, ccf.entry);
